@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -545,12 +546,12 @@ section {
   max-width: 490px;
 }
 
-.contact-email {
-  color: var(--gold-light);
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 25px;
-  border-bottom: 1px solid var(--gold);
-  padding-bottom: 8px;
+.contact-buttons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
 }
 
 /* FOOTER */
@@ -597,7 +598,7 @@ footer {
 
 @media (max-width: 900px) {
   .hero-grid {
-    grid-template-columns: 1fr  .8fr;
+    grid-template-columns: 1.05fr .85fr;
     gap: 40px;
   }
 
@@ -708,7 +709,8 @@ footer {
       <a href="#firm">The Firm</a>
       <a href="#services">Services</a>
       <a href="#founder">Founder</a>
-      <a href="#contact" class="nav-contact">Contact</a>
+      <a href="contact.html" class="nav-contact">Contact</a>
+      <a href="quote.html" class="nav-contact">Get a Quote</a>
     </nav>
   </div>
 </header>
@@ -976,9 +978,10 @@ footer {
         & Crisis Management Group.
       </p>
 
-      <a href="mailto:kenna0512@gmail.com" class="contact-email">
-        kenna0512@gmail.com
-      </a>
+      <div class="contact-buttons">
+        <a href="contact.html" class="primary-button">Contact Us</a>
+        <a href="quote.html" class="primary-button">Get a Quote</a>
+      </div>
 
     </div>
   </section>
