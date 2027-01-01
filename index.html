@@ -59,8 +59,8 @@ header {
   top: 0;
   left: 0;
   width: 100%;
-  z-index: 10;
-  background: rgba(16,16,15,.88);
+  z-index: 100;
+  background: rgba(16,16,15,.94);
 }
 
 .nav {
@@ -102,28 +102,88 @@ header {
   margin-top: 5px;
 }
 
-.nav-links {
+/* HAMBURGER BUTTON */
+
+.menu-toggle {
+  width: 45px;
+  height: 45px;
+  border: 1px solid var(--gold);
+  background: transparent;
   display: flex;
+  flex-direction: column;
+  justify-content: center;
   align-items: center;
-  gap: 33px;
-  font-size: 11px;
-  letter-spacing: 1.4px;
-  text-transform: uppercase;
+  gap: 6px;
+  cursor: pointer;
+  padding: 10px;
+}
+
+.menu-toggle span {
+  display: block;
+  width: 20px;
+  height: 1px;
+  background: var(--gold-light);
+  transition: .3s;
+}
+
+.menu-toggle:hover {
+  background: rgba(185,154,98,.12);
+}
+
+/* MENU OPEN STATE */
+
+.menu-toggle.active span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.menu-toggle.active span:nth-child(2) {
+  opacity: 0;
+}
+
+.menu-toggle.active span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* DROPDOWN MENU */
+
+.nav-links {
+  display: none;
+  position: absolute;
+  top: 88px;
+  right: 6%;
+  width: 260px;
+  background: #171715;
+  border: 1px solid var(--line);
+  border-top: 2px solid var(--gold);
+  flex-direction: column;
+  padding: 15px 0;
+  box-shadow: 0 15px 35px rgba(0,0,0,.4);
+}
+
+.nav-links.open {
+  display: flex;
 }
 
 .nav-links a {
   color: #d0cbc2;
-  transition: color .2s;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 16px 24px;
+  transition: .2s;
 }
 
 .nav-links a:hover {
   color: var(--gold-light);
+  background: rgba(185,154,98,.08);
 }
 
-.nav-contact {
-  border: 1px solid var(--gold);
-  padding: 13px 19px;
-  color: var(--gold-light) !important;
+.nav-links .nav-contact {
+  border: none;
+  border-top: 1px solid var(--line);
+  margin-top: 5px;
+  padding-top: 20px;
+  color: var(--gold-light);
 }
 
 /* HERO */
@@ -625,15 +685,9 @@ footer {
   }
 
   .nav-links {
-    gap: 12px;
-  }
-
-  .nav-links a:not(.nav-contact) {
-    display: none;
-  }
-
-  .nav-contact {
-    padding: 10px 13px;
+    top: 75px;
+    right: 6%;
+    width: 250px;
   }
 
   .brand-name {
@@ -697,6 +751,7 @@ footer {
 
 <header>
   <div class="container nav">
+
     <a href="#home" class="brand">
       <div class="brand-mark">KJD</div>
       <div>
@@ -705,13 +760,24 @@ footer {
       </div>
     </a>
 
-    <nav class="nav-links">
+    <button class="menu-toggle" id="menuToggle"
+      aria-label="Open navigation menu"
+      aria-expanded="false"
+      aria-controls="navLinks">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="#home">Home</a>
       <a href="#firm">The Firm</a>
       <a href="#services">Services</a>
       <a href="#founder">Founder</a>
-      <a href="contact.html" class="nav-contact">Contact</a>
+      <a href="contact.html" class="nav-contact">Contact Us</a>
       <a href="quote.html" class="nav-contact">Get a Quote</a>
     </nav>
+
   </div>
 </header>
 
@@ -747,10 +813,10 @@ footer {
         <img src="makenna.jpg" alt="Makenna Jean Dorn"
              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
         <div class="photo-placeholder" style="display:none;">
-          Makenna Jean Dorn
+          Kenna Dorn
         </div>
         <div class="image-caption">
-          <strong>Makenna Jean Dorn</strong>
+          <strong>Kenna Dorn</strong>
           <span>Founder & Principal Strategist</span>
         </div>
       </div>
@@ -926,7 +992,7 @@ footer {
     </div>
   </section>
 
-  <!-- FOUNDER BIO - TEXT ONLY, NO SECOND PHOTO -->
+  <!-- FOUNDER BIO -->
 
   <section class="founder" id="founder">
     <div class="container">
@@ -938,7 +1004,7 @@ footer {
         </h2>
 
         <p>
-          Makenna Jean Dorn is the Founder and Principal Strategist
+          Kenna Dorn is the Founder and Principal Strategist
           of KJD CounterFact & Crisis Management Group.
         </p>
 
@@ -996,6 +1062,43 @@ footer {
 </footer>
 
 <script>
+
+/* NAVIGATION MENU */
+
+const menuToggle = document.getElementById('menuToggle');
+const navLinks = document.getElementById('navLinks');
+
+menuToggle.addEventListener('click', () => {
+  const isOpen = navLinks.classList.toggle('open');
+
+  menuToggle.classList.toggle('active', isOpen);
+  menuToggle.setAttribute('aria-expanded', isOpen);
+  menuToggle.setAttribute(
+    'aria-label',
+    isOpen ? 'Close navigation menu' : 'Open navigation menu'
+  );
+});
+
+navLinks.querySelectorAll('a').forEach(link => {
+  link.addEventListener('click', () => {
+    navLinks.classList.remove('open');
+    menuToggle.classList.remove('active');
+    menuToggle.setAttribute('aria-expanded', 'false');
+    menuToggle.setAttribute('aria-label', 'Open navigation menu');
+  });
+});
+
+document.addEventListener('click', (event) => {
+  if (!menuToggle.contains(event.target) && !navLinks.contains(event.target)) {
+    navLinks.classList.remove('open');
+    menuToggle.classList.remove('active');
+    menuToggle.setAttribute('aria-expanded', 'false');
+    menuToggle.setAttribute('aria-label', 'Open navigation menu');
+  }
+});
+
+/* SCROLL ANIMATIONS */
+
 const revealElements = document.querySelectorAll('.reveal');
 
 const observer = new IntersectionObserver((entries) => {
@@ -1010,6 +1113,7 @@ const observer = new IntersectionObserver((entries) => {
 });
 
 revealElements.forEach(element => observer.observe(element));
+
 </script>
 
 </body>
